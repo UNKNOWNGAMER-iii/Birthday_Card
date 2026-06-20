@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Birthday Card</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #F0F8FF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        /* Lock Screen Layout */
+        #lock-screen {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #lock-screen h2 {
+            color: #2F4F4F;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        #passcode {
+            padding: 10px;
+            font-size: 1.2rem;
+            width: 150px;
+            text-align: center;
+            border: 2px solid #D3D3D3;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        #unlock-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        /* Card Layout */
+        #card-screen {
+            display: none;
+            width: 100%;
+            max-width: 850px;
+            height: 500px;
+            background-color: #FFF5EE;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .left-panel {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 55%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px 0;
+            box-sizing: border-box;
+        }
+        .right-panel {
+            position: absolute;
+            left: 55%;
+            top: 0;
+            width: 45%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            box-sizing: border-box;
+            padding-right: 20px;
+        }
+        h1 {
+            color: #C71585;
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            margin: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .subtitle {
+            color: #555555;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        /* Cake Animation Canvas Area */
+        #cake-container {
+            width: 100%;
+            height: 240px;
+            position: relative;
+        }
+        .cake-layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid #D3D3D3;
+            border-radius: 4px;
+            top: -100px;
+            transition: top 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        #layer0 { width: 220px; height: 60px; background-color: #FF69B4; }
+        #layer1 { width: 170px; height: 50px; background-color: #FFB6C1; }
+        #layer2 { width: 120px; height: 40px; background-color: #FFF0F5; }
+        
+        /* Candle elements */
+        #candle {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 30px;
+            background-color: #FFFFE0;
+            border: 1px solid #BDB76B;
+            top: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        #flame {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 15px;
+            background-color: #FF4500;
+            border-radius: 50% 50% 20% 20%;
+            top: 24px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            box-shadow: 0 0 10px #FFD700;
+        }
+        /* Typography */
+        .right-panel h3 { font-family: 'Georgia', serif; color: #2F4F4F; font-size: 1.3rem; margin-bottom: 15px; }
+        .right-panel p { color: #4A4A4A; font-size: 1rem; margin: 6px 0; line-height: 1.4; }
+        .right-panel .sig { font-family: 'Georgia', serif; font-style: italic; color: #D81B60; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Lock Screen Box -->
+    <div id="lock-screen">
+        <h2>Enter Secret Passcode to Open:</h2>
+        <input type="password" id="passcode" placeholder="••••••">
+        <br>
+        <button id="unlock-btn" onclick="verifyPasscode()">Unlock Card</button>
+    </div>
+
+    <!-- Hidden Main Card -->
+    <div id="card-screen">
+        <div class="left-panel">
+            <h1 id="title">✨ Happy Birthday! ✨</h1>
+            <div id="cake-container">
+                <div id="flame"></div>
+                <div id="candle"></div>
+                <div id="layer2" class="cake-layer"></div>
+                <div id="layer1" class="cake-layer"></div>
+                <div id="layer0" class="cake-layer"></div>
+            </div>
+            <p id="sub" class="subtitle">Wishing you an amazing day filled with joy!</p>
+        </div>
+        <div id="text-panel" class="right-panel">
+            <h3>To Someone Special,</h3>
+            <p>May your day be filled with</p>
+            <p>laughter, love, and endless</p>
+            <p>happiness. Cheers to another</p>
+            <p>wonderful year ahead! 🥂</p>
+            <p class="sig">With Best Wishes, ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function verifyPasscode() {
+            const code = document.getElementById("passcode").value;
+            if (code === "312009") {
+                document.getElementById("lock-screen").style.display = "none";
+                document.getElementById("card-screen").style.display = "block";
+                setTimeout(dropBottomLayer, 300);
+            } else {
+                alert("Incorrect passcode! Please try again.");
+                document.getElementById("passcode").value = "";
+            }
+        }
+
+        // Sequential layer animations mapping back to final destination coordinates
+        function dropBottomLayer() {
+            document.getElementById("layer0").style.top = "160px"; // Final bottom rest position
+            setTimeout(dropMiddleLayer, 500);
+        }
+        function dropMiddleLayer() {
+            document.getElementById("layer1").style.top = "112px"; 
+            setTimeout(dropTopLayer, 500);
+        }
+        function dropTopLayer() {
+            document.getElementById("layer2").style.top = "74px";
+            setTimeout(revealExtras, 600);
+        }
+
+        function revealExtras() {
+            // Light the candle
+            document.getElementById("candle").style.opacity = "1";
+            document.getElementById("flame").style.opacity = "1";
+            // Reveal texts smoothly
+            document.getElementById("title").style.opacity = "1";
+            document.getElementById("sub").style.opacity = "1";
+            document.getElementById("text-panel").style.opacity = "1";
+        }
+    </script>
+</body>
+</html>
